@@ -1,5 +1,7 @@
 # WHO Health Data Pipeline: Diabetes and Hypertension
 
+![Refresh WHO data](https://github.com/Ianomusaa/WHO-Health-data-pipeline-/actions/workflows/refresh.yml/badge.svg)
+
 An automated Python pipeline that downloads public health data from the
 WHO Global Health Observatory, cleans it, stores it in SQLite, and
 generates charts comparing diabetes and hypertension across East Africa.
