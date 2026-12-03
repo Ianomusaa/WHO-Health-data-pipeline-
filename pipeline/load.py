@@ -2,28 +2,17 @@ import sqlite3
 import pandas as pd
 
 DB_PATH = "data/health.db"
-CLEAN_CSV = "data/clean_diabetes.csv"
+TABLES = ["diabetes", "hypertension"]
 
 
 def load_to_sqlite():
-    """Load the clean diabetes table into a SQLite database."""
-    df = pd.read_csv(CLEAN_CSV)
-
+    """Load each clean table into the SQLite database."""
     with sqlite3.connect(DB_PATH) as conn:
-        df.to_sql("diabetes", conn, if_exists="replace", index=False)
-
-        total = conn.execute("SELECT COUNT(*) FROM diabetes").fetchone()[0]
-        print("Rows in database:", total)
-
-        query = """
-            SELECT year, diabetes_prevalence, diabetes_treatment
-            FROM diabetes
-            WHERE country_code = 'KEN' AND sex = 'Both sexes'
-            ORDER BY year DESC
-            LIMIT 3
-        """
-        for row in conn.execute(query):
-            print(row)
+        for table in TABLES:
+            df = pd.read_csv(f"data/clean_{table}.csv")
+            df.to_sql(table, conn, if_exists="replace", index=False)
+            total = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            print(f"Rows in {table} table:", total)
 
 
 if __name__ == "__main__":

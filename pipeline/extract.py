@@ -8,6 +8,15 @@ DIABETES_INDICATORS = [
     "NCD_DIABETES_TREATMENT_AGESTD",
 ]
 
+HYPERTENSION_INDICATORS = [
+    "NCD_HYP_PREVALENCE_A",
+    "NCD_HYP_DIAGNOSIS_A",
+    "NCD_HYP_TREATMENT_A",
+    "NCD_HYP_CONTROL_A",
+]
+
+ALL_INDICATORS = DIABETES_INDICATORS + HYPERTENSION_INDICATORS
+
 
 def fetch_indicator(code):
     """Download all data for one WHO indicator code as a DataFrame."""
@@ -25,8 +34,8 @@ def fetch_countries():
 
 
 def extract_all():
-    """Fetch every diabetes indicator and the country lookup."""
-    for code in DIABETES_INDICATORS:
+    """Fetch every indicator and the country lookup."""
+    for code in ALL_INDICATORS:
         df = fetch_indicator(code)
         df.to_csv(f"data/raw_{code}.csv", index=False)
         print(code, "->", len(df), "rows")
@@ -34,7 +43,6 @@ def extract_all():
     countries = fetch_countries()
     countries.to_csv("data/raw_countries.csv", index=False)
     print("countries ->", len(countries), "rows")
-    print("Country columns:", countries.columns.tolist())
 
 
 if __name__ == "__main__":

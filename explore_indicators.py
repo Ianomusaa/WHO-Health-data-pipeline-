@@ -8,9 +8,9 @@ response.raise_for_status()
 
 indicators = pd.DataFrame(response.json()["value"])
 
-diabetes = indicators[
-    indicators["IndicatorName"].str.contains("diabetes", case=False, na=False)
+matches = indicators[
+    indicators["IndicatorCode"].str.startswith("NCD_HYP", na=False)
 ]
 
-for code, name in zip(diabetes["IndicatorCode"], diabetes["IndicatorName"]):
+for code, name in zip(matches["IndicatorCode"], matches["IndicatorName"]):
     print(code, "|", name)
